@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <title>Rekomendacje filmów</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+</head>
+<body class="bg-dark text-light">
+<div class="container py-4">
+    <h1 class="mb-3">Rekomendacje filmów</h1>
+
+    <h5>Wybrane filmy:</h5>
+    <ul>
+        {% for m in liked_movies %}
+            <li>{{ m.title }} (id: {{ m.movie_id }})</li>
+        {% endfor %}
+    </ul>
+
+    <hr class="border-secondary">
+
+    <h5>Proponowane podobne filmy (content-based, TF-IDF):</h5>
+    <table class="table table-dark table-striped align-middle mt-3">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Tytuł</th>
+            <th>ID</th>
+            <th>Score podobieństwa</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for rec in recs %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ rec.title }}</td>
+                <td>{{ rec.movie_id }}</td>
+                <td>{{ '%.4f'|format(rec.score) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Powrót</a>
+</div>
+</body>
+</html>
